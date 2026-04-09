@@ -8,12 +8,9 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
-public class OrderCreatedIntegrationEvent implements IntegrationEvent {
+public class OrderCreatedIntegrationEvent extends IntegrationEvent {
 
-    private final UUID eventId;
-    private final UUID aggregateId;
     private final OrderCreatedPayload payload;
-    private final Instant occurredAt;
 
     public static final String EVENT_TYPE = "OrderCreated";
     public static final int VERSION = 1;
@@ -23,40 +20,25 @@ public class OrderCreatedIntegrationEvent implements IntegrationEvent {
             @JsonProperty("eventId") UUID eventId,
             @JsonProperty("aggregateId") UUID aggregateId,
             @JsonProperty("occurredAt") Instant occurredAt,
+            @JsonProperty("correlationId") String correlationId,
             @JsonProperty("payload") OrderCreatedPayload payload) {
-        this.eventId = eventId;
-        this.aggregateId = aggregateId;
+        super(eventId, aggregateId, EVENT_TYPE, occurredAt, VERSION, correlationId);
         this.payload = payload;
-        this.occurredAt = occurredAt;
     }
 
-    public static OrderCreatedIntegrationEvent create(UUID orderId, BigDecimal amount, String paymentMethod) {
+    public static OrderCreatedIntegrationEvent create(UUID orderId, String correlationId, BigDecimal amount, String paymentMethod) {
         return new OrderCreatedIntegrationEvent(
                 UUID.randomUUID(),
                 orderId,
                 Instant.now(),
+                correlationId,
                 new OrderCreatedPayload(paymentMethod, amount)
         );
     }
 
     @Override
-    public UUID getEventId() {
-        return eventId;
-    }
-
-    @Override
-    public UUID getAggregateId() {
-        return aggregateId;
-    }
-
-    @Override
     public String getEventType() {
         return EVENT_TYPE;
-    }
-
-    @Override
-    public Instant getOccurredAt() {
-        return occurredAt;
     }
 
     @Override

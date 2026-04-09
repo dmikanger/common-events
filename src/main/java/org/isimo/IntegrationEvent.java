@@ -18,12 +18,54 @@ import java.util.UUID;
         @JsonSubTypes.Type(value = PaymentFailedIntegrationEvent.class, name = "PaymentFailed")
         //інші типи подій
 })
-public interface IntegrationEvent {
+public abstract class IntegrationEvent {
 
-    UUID getEventId();
-    UUID getAggregateId();
-    String getEventType();
-    Instant getOccurredAt();
-    int getVersion();
+    private UUID eventId;
+    private UUID aggregateId;
+    private String eventType;
+    private Instant occurredAt;
+    private int version;
+    private String correlationId;
+
+    protected IntegrationEvent() {}
+
+    protected IntegrationEvent(
+            UUID eventId,
+            UUID aggregateId,
+            String eventType,
+            Instant occurredAt,
+            int version,
+            String correlationId) {
+        this.eventId = eventId;
+        this.aggregateId = aggregateId;
+        this.occurredAt = occurredAt;
+        this.correlationId = correlationId;
+        this.eventType = eventType;
+        this.version = version;
+    }
+
+    public UUID getEventId() {
+        return eventId;
+    };
+
+    public UUID getAggregateId() {
+        return aggregateId;
+    };
+
+    public String getEventType() {
+        return eventType;
+    };
+
+    public Instant getOccurredAt() {
+        return occurredAt;
+    };
+
+    public int getVersion() {
+        return version;
+    };
+
+    public String getCorrelationId() {
+        return correlationId;
+    }
 
 }
