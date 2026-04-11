@@ -13,8 +13,9 @@ import java.util.UUID;
         visible = true
 )
 @JsonSubTypes({
-        @JsonSubTypes.Type(value = OrderPaidIntegrationEvent.class, name = "OrderPaid"),
         @JsonSubTypes.Type(value = OrderCreatedIntegrationEvent.class, name = "OrderCreated"),
+        @JsonSubTypes.Type(value = PaymentRequestIntegrationEvent.class, name = "PaymentRequest"),
+        @JsonSubTypes.Type(value = PaymentPaidIntegrationEvent.class, name = "PaymentPaid"),
         @JsonSubTypes.Type(value = PaymentFailedIntegrationEvent.class, name = "PaymentFailed")
         //інші типи подій
 })
